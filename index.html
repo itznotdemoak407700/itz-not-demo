@@ -2,209 +2,215 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>itznotdemo Access</title>
+<title>itznotdemo Gaming</title>
 
 <style>
 body{
 margin:0;
-font-family:Arial, sans-serif;
-background:linear-gradient(45deg,#000,#050510,#000);
-color:white;
-overflow:hidden;
+font-family:Arial;
+background:linear-gradient(#000,#050505);
+color:#fff;
+text-align:center;
 }
 
-/* Animated background */
-body::before{
-content:"";
-position:fixed;
-width:200%;
-height:200%;
-background:radial-gradient(circle,#00ffcc22 1px, transparent 1px);
-background-size:40px 40px;
-animation:move 20s linear infinite;
-z-index:-1;
-}
-
-@keyframes move{
-from{transform:translate(0,0);}
-to{transform:translate(-200px,-200px);}
-}
-
+/* Pages */
 .page{
 display:none;
-height:100vh;
-justify-content:center;
-align-items:center;
-flex-direction:column;
-text-align:center;
-padding:20px;
+padding:30px 20px;
+animation:fade 0.4s;
 }
 
-.active{
-display:flex;
-animation:fade 0.5s;
-}
+.active{display:block;}
 
 @keyframes fade{
-from{opacity:0; transform:scale(0.9);}
-to{opacity:1; transform:scale(1);}
+from{opacity:0; transform:translateY(10px);}
+to{opacity:1; transform:translateY(0);}
 }
 
+/* Logo */
 .logo{
-width:100px;
-height:100px;
-border-radius:50%;
-background:#111;
-border:2px solid #00ffcc;
-box-shadow:0 0 20px #00ffcc;
-margin-bottom:20px;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:40px;
-}
-
-h1{
-color:#00ffcc;
-text-shadow:0 0 10px #00ffcc;
-}
-
-button{
-padding:14px 30px;
-margin:10px;
-border:none;
-border-radius:30px;
-background:#00ffcc;
-color:black;
-font-size:16px;
+font-size:28px;
 font-weight:bold;
-box-shadow:0 0 15px #00ffcc;
-transition:0.2s;
+color:#00ff88;
+text-shadow:0 0 10px #00ff88;
+margin-bottom:10px;
 }
 
-button:hover{
-transform:scale(1.1);
-box-shadow:0 0 25px #00ffcc;
+/* Cards */
+.card{
+background:#0b0b0b;
+border:1px solid #00ff88;
+border-radius:10px;
+padding:20px;
+margin:20px auto;
+max-width:350px;
+box-shadow:0 0 15px rgba(0,255,136,0.2);
 }
 
+/* Buttons */
+button{
+padding:12px 25px;
+margin:8px;
+border:none;
+border-radius:8px;
+font-size:16px;
+background:#00ff88;
+color:#000;
+font-weight:bold;
+box-shadow:0 0 10px #00ff88;
+}
+
+button:active{transform:scale(0.96);}
+
+/* Link */
 .link{
 color:#00aaff;
-margin-top:15px;
 text-decoration:underline;
+display:block;
+margin-top:10px;
 }
 
+/* Loader */
 .loader{
 width:80%;
-height:14px;
-background:#111;
-border-radius:20px;
+height:12px;
+background:#222;
+margin:20px auto;
+border-radius:10px;
 overflow:hidden;
-box-shadow:0 0 10px #00ffcc;
-margin-top:20px;
 }
 
 .bar{
 height:100%;
 width:0%;
-background:linear-gradient(90deg,#00ffcc,#00ffaa);
+background:#00ff88;
+box-shadow:0 0 10px #00ff88;
+}
+
+/* Footer */
+.footer{
+position:fixed;
+bottom:5px;
+width:100%;
+font-size:12px;
+color:#777;
 }
 </style>
 </head>
 
 <body>
 
-<!-- PAGE 1 -->
+<div class="logo">itznotdemo</div>
+
+<!-- Page 1 -->
 <div class="page active" id="p1">
-<div class="logo">▶</div>
-<h1>Welcome Gamer</h1>
-<p>Exclusive games unlocked for subscribers only</p>
-<button onclick="next('p2')">ENTER</button>
+<div class="card">
+<h2>Welcome Gamer</h2>
+<p>Access exclusive games from our channel</p>
+<button onclick="showPage('p2')">Next</button>
+</div>
 </div>
 
-<!-- PAGE 2 -->
+<!-- Page 2 -->
 <div class="page" id="p2">
-<div class="logo">@</div>
-<h1>@itznotdemo</h1>
-<p>You must subscribe to access games</p>
+<div class="card">
+<h2>Subscribe Required</h2>
+
+<p>
+Subscribe to <b>@itznotdemo</b><br>
+to unlock games
+</p>
 
 <a class="link" href="#" onclick="openYT()">Try another way (Open Channel)</a>
 
 <p>I have already subscribed</p>
-<button onclick="next('p3');startCheck()">VERIFY</button>
+<button onclick="startCheck()">Next</button>
+</div>
 </div>
 
-<!-- PAGE 3 -->
+<!-- Page 3 -->
 <div class="page" id="p3">
-<h1>Scanning YouTube Status...</h1>
+<div class="card">
+<h2>Checking...</h2>
 <div class="loader">
 <div class="bar" id="bar"></div>
 </div>
-<p id="status">Connecting to YouTube servers...</p>
+<p id="status">Verifying subscription</p>
+</div>
 </div>
 
-<!-- PAGE 4 FAIL -->
+<!-- Page 4 -->
 <div class="page" id="p4">
-<h1 style="color:red;">Verification Failed</h1>
-<p>You have not subscribed to @itznotdemo</p>
-<button onclick="next('p2')">Try Again</button>
+<div class="card">
+<h2 style="color:red;">Access Denied</h2>
+<p>You have not subscribed.</p>
+<button onclick="showPage('p2')">Try Again</button>
+</div>
 </div>
 
-<!-- PAGE 5 SUCCESS -->
+<!-- Page 5 -->
 <div class="page" id="p5">
-<h1>Access Granted</h1>
-<p>Welcome to the Game Zone</p>
-<button onclick="alert('Game Loading...')">PLAY GAME</button>
+<div class="card">
+<h2>Access Granted</h2>
+<p>Welcome to Game Zone 🎮</p>
+
+<a href="game.html">
+<button>Play Game</button>
+</a>
+
+</div>
+</div>
+
+<div class="footer">
+© itznotdemo Gaming
 </div>
 
 <script>
-function next(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
+
+// Page switch
+function showPage(id){
+let pages=document.querySelectorAll('.page');
+pages.forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
 }
 
+// Open YouTube App
 function openYT(){
-window.location.href="vnd.youtube://channel/";
-setTimeout(()=>{
+window.location.href="vnd.youtube://user/@itznotdemo";
+
+setTimeout(function(){
 window.location.href="https://youtube.com/@itznotdemo";
 },800);
 }
 
+// Fake subscription check (for demo)
 function startCheck(){
+showPage('p3');
+
 let bar=document.getElementById("bar");
-let status=document.getElementById("status");
 let width=0;
 
-let texts=[
-"Connecting to YouTube servers...",
-"Checking subscription...",
-"Verifying account...",
-"Finalizing..."
-];
-
-let t=0;
-let textInterval=setInterval(()=>{
-status.innerText=texts[t];
-t++;
-if(t>=texts.length) clearInterval(textInterval);
-},800);
-
-let interval=setInterval(()=>{
+let interval=setInterval(function(){
 width+=4;
 bar.style.width=width+"%";
 
 if(width>=100){
 clearInterval(interval);
 
-// Random result (demo)
-if(Math.random()>0.5){
-next("p5");
+// Random result
+let subscribed=Math.random()>0.3;
+
+if(subscribed){
+showPage('p5');
 }else{
-next("p4");
+showPage('p4');
 }
 }
+
 },100);
 }
+
 </script>
 
 </body>
-</html>
+</html> 
