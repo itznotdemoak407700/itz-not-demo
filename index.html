@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>itznotdemo Access</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(45deg,#000,#050510,#000);
+color:white;
+overflow:hidden;
+}
+
+/* Animated background */
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:radial-gradient(circle,#00ffcc22 1px, transparent 1px);
+background-size:40px 40px;
+animation:move 20s linear infinite;
+z-index:-1;
+}
+
+@keyframes move{
+from{transform:translate(0,0);}
+to{transform:translate(-200px,-200px);}
+}
+
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.active{
+display:flex;
+animation:fade 0.5s;
+}
+
+@keyframes fade{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+.logo{
+width:100px;
+height:100px;
+border-radius:50%;
+background:#111;
+border:2px solid #00ffcc;
+box-shadow:0 0 20px #00ffcc;
+margin-bottom:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:40px;
+}
+
+h1{
+color:#00ffcc;
+text-shadow:0 0 10px #00ffcc;
+}
+
+button{
+padding:14px 30px;
+margin:10px;
+border:none;
+border-radius:30px;
+background:#00ffcc;
+color:black;
+font-size:16px;
+font-weight:bold;
+box-shadow:0 0 15px #00ffcc;
+transition:0.2s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px #00ffcc;
+}
+
+.link{
+color:#00aaff;
+margin-top:15px;
+text-decoration:underline;
+}
+
+.loader{
+width:80%;
+height:14px;
+background:#111;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 10px #00ffcc;
+margin-top:20px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#00ffcc,#00ffaa);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<div class="logo">▶</div>
+<h1>Welcome Gamer</h1>
+<p>Exclusive games unlocked for subscribers only</p>
+<button onclick="next('p2')">ENTER</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<div class="logo">@</div>
+<h1>@itznotdemo</h1>
+<p>You must subscribe to access games</p>
+
+<a class="link" href="#" onclick="openYT()">Try another way (Open Channel)</a>
+
+<p>I have already subscribed</p>
+<button onclick="next('p3');startCheck()">VERIFY</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<h1>Scanning YouTube Status...</h1>
+<div class="loader">
+<div class="bar" id="bar"></div>
+</div>
+<p id="status">Connecting to YouTube servers...</p>
+</div>
+
+<!-- PAGE 4 FAIL -->
+<div class="page" id="p4">
+<h1 style="color:red;">Verification Failed</h1>
+<p>You have not subscribed to @itznotdemo</p>
+<button onclick="next('p2')">Try Again</button>
+</div>
+
+<!-- PAGE 5 SUCCESS -->
+<div class="page" id="p5">
+<h1>Access Granted</h1>
+<p>Welcome to the Game Zone</p>
+<button onclick="alert('Game Loading...')">PLAY GAME</button>
+</div>
+
+<script>
+function next(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function openYT(){
+window.location.href="vnd.youtube://channel/";
+setTimeout(()=>{
+window.location.href="https://youtube.com/@itznotdemo";
+},800);
+}
+
+function startCheck(){
+let bar=document.getElementById("bar");
+let status=document.getElementById("status");
+let width=0;
+
+let texts=[
+"Connecting to YouTube servers...",
+"Checking subscription...",
+"Verifying account...",
+"Finalizing..."
+];
+
+let t=0;
+let textInterval=setInterval(()=>{
+status.innerText=texts[t];
+t++;
+if(t>=texts.length) clearInterval(textInterval);
+},800);
+
+let interval=setInterval(()=>{
+width+=4;
+bar.style.width=width+"%";
+
+if(width>=100){
+clearInterval(interval);
+
+// Random result (demo)
+if(Math.random()>0.5){
+next("p5");
+}else{
+next("p4");
+}
+}
+},100);
+}
+</script>
+
+</body>
+</html>
